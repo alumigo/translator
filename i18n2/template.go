@@ -5,22 +5,22 @@ import (
 	"text/template"
 )
 
-type Template[Key ~string] struct {
+type Template struct {
 	Templates      *template.Template
 	OnExecuteError func(err error)
 }
 
-func NewTemplate[Key ~string](
+func NewTemplate(
 	Templates *template.Template,
 	onExecuteError func(err error),
-) *Template[Key] {
-	return &Template[Key]{
+) *Template {
+	return &Template{
 		Templates:      Templates,
 		OnExecuteError: onExecuteError,
 	}
 }
 
-func (t Template[Key]) Translate(key Key, arguments any) string {
+func (t Template) Translate(key string, arguments any) string {
 
 	buffer := &bytes.Buffer{}
 	err := t.Templates.ExecuteTemplate(buffer, string(key), arguments)

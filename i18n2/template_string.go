@@ -10,7 +10,7 @@ func NewTemplateString[Key ~string](
 	templates map[Key]string,
 	templateFunctions template.FuncMap,
 	onExecuteError func(err error),
-) (*Template[Key], error) {
+) (*Template, error) {
 
 	result := make(map[Key]*template.Template, len(templates))
 
@@ -27,5 +27,6 @@ func NewTemplateString[Key ~string](
 		result[k] = tpl
 	}
 
-	return NewTemplate[Key](lang, result, onExecuteError), nil
+	return nil, nil
+	//return NewTemplate[Key](lang, result, onExecuteError), nil
 }
