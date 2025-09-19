@@ -70,12 +70,12 @@
     {{- "null" -}}
 {{end}}
 
-{{define "array"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "array"}} {{- /*gotype: reflect.reflectType*/ -}}
     {{- type  .Elem -}} [ {{- .Len -}} ]
     {{- "" -}}
 {{end}}
 
-{{define "slice"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "slice"}} {{- /*gotype: reflect.reflectType*/ -}}
     {{type  .Elem -}}[]
     {{- "" -}}
 {{end}}
@@ -84,7 +84,7 @@
     object
 {{- end}}
 
-{{define "map"}}  {{- /*gotype: reflect.Type*/ -}}
+{{define "map"}}  {{- /*gotype: reflect.reflectType*/ -}}
     map[{{type .Key -}}]{{type  .Elem -}}
 {{end}}
 

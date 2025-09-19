@@ -66,19 +66,19 @@
     {{- "boolean" -}}
 {{end}}
 
-{{define "array"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "array"}} {{- /*gotype: reflect.reflectType*/ -}}
     []{{type  .Elem -}}
 {{end}}
 
-{{define "slice"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "slice"}} {{- /*gotype: reflect.reflectType*/ -}}
     []{{type  .Elem -}}
 {{end}}
 
-{{define "struct"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "struct"}} {{- /*gotype: reflect.reflectType*/ -}}
     {{- .Name -}}
 {{end}}
 
-{{define "map"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "map"}} {{- /*gotype: reflect.reflectType*/ -}}
     map[{{type .Key -}}]{{type  .Elem -}}
 {{end}}
 
@@ -90,7 +90,7 @@
     {{- "function" -}}
 {{end}}
 
-{{define "interface"}} {{- /*gotype: reflect.Type*/ -}}
+{{define "interface"}} {{- /*gotype: reflect.reflectType*/ -}}
     {{- .Name -}}
 {{end}}
 

@@ -53,7 +53,7 @@ func (t *Type) TranslateReflection(ref reflect.Type) (string, error) {
 	return t.Translate(key, ref)
 }
 
-//func Type(file string) (*translatable.Template, error) {
+//func reflectType(file string) (*translatable.Template, error) {
 //
 //	tmpl := template.New("type")
 //	trans := translatable.NewTemplate(tmpl)
