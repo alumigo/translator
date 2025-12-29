@@ -6,14 +6,14 @@ package translatable
 //	"text/template"
 //)
 //
-//func NewTemplateString[Key ~string](
+//func NewTemplateString[GetKey ~string](
 //	lang language.Tag,
-//	templates map[Key]string,
+//	templates map[GetKey]string,
 //	templateFunctions template.FuncMap,
 //	onExecuteError func(err error),
 //) (*Template, error) {
 //
-//	result := make(map[Key]*template.Template, len(templates))
+//	result := make(map[GetKey]*template.Template, len(templates))
 //
 //	var err error
 //	for k, v := range templates {
@@ -29,5 +29,5 @@ package translatable
 //	}
 //
 //	return nil, nil
-//	//return NewTemplate[Key](lang, result, onExecuteError), nil
+//	//return NewTemplate[GetKey](lang, result, onExecuteError), nil
 //}
