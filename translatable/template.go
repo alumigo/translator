@@ -7,22 +7,28 @@ import (
 
 type Template struct {
 	Templates *template.Template
-	//OnExecuteError func(err error)
+	ComposeTranslate[string, any]
 }
 
 func NewTemplate(
 	Templates *template.Template,
-	// onExecuteError func(err error),
 ) *Template {
-	return &Template{
+
+	result := &Template{
 		Templates: Templates,
-		//OnExecuteError: onExecuteError,
 	}
+
+	result.ComposeTranslate = ComposeTranslate[string, any]{
+		ComposeTranslatableT: result,
+	}
+
+	return result
 }
 
-func (t Template) Translate(key string, arguments any) (string, error) {
+func (t *Template) TranslateT(key string, arguments any) (string, error) {
 
 	buffer := &bytes.Buffer{}
+
 	err := t.Templates.ExecuteTemplate(buffer, key, arguments)
 	return buffer.String(), err
 }

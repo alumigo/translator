@@ -71,12 +71,12 @@
 {{end}}
 
 {{define "array"}} {{- /*gotype: reflect.reflectType*/ -}}
-    {{- type  .Elem -}} [ {{- .Len -}} ]
+    {{- type  .Type.Elem -}} [ {{- .Type.Len -}} ]
     {{- "" -}}
 {{end}}
 
 {{define "slice"}} {{- /*gotype: reflect.reflectType*/ -}}
-    {{type  .Elem -}}[]
+    {{type  .Type.Elem -}}[]
     {{- "" -}}
 {{end}}
 
@@ -85,7 +85,7 @@
 {{- end}}
 
 {{define "map"}}  {{- /*gotype: reflect.reflectType*/ -}}
-    map[{{type .Key -}}]{{type  .Elem -}}
+    map[{{type .Type.Key -}}]{{type  .Type.Elem -}}
 {{end}}
 
 {{define "chan"}}
@@ -102,7 +102,7 @@
 {{end}}
 
 {{define "ptr"}}
-    {{- type  .Elem -}}
+    {{- type  .Type.Elem -}}
 {{end}}
 
 {{define "unsafe.Pointer"}}
