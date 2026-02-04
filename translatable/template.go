@@ -5,30 +5,30 @@ import (
 	"text/template"
 )
 
-type Template struct {
+type Template[Arg any] struct {
 	Templates *template.Template
-	ComposeTranslate[string, any]
+	ComposeTranslate[Arg]
 }
 
-func NewTemplate(
+func NewTemplate[Arg any](
 	Templates *template.Template,
-) *Template {
+) *Template[Arg] {
 
-	result := &Template{
+	result := &Template[Arg]{
 		Templates: Templates,
 	}
 
-	result.ComposeTranslate = ComposeTranslate[string, any]{
+	result.ComposeTranslate = ComposeTranslate[Arg]{
 		ComposeTranslatableT: result,
 	}
 
 	return result
 }
 
-func (t *Template) TranslateT(key string, arguments any) (string, error) {
+func (t *Template[Arg]) TranslateT(arguments Arg) (string, error) {
 
 	buffer := &bytes.Buffer{}
 
-	err := t.Templates.ExecuteTemplate(buffer, key, arguments)
+	err := t.Templates.Execute(buffer, arguments)
 	return buffer.String(), err
 }

@@ -2,23 +2,19 @@ package translatable
 
 import (
 	"github.com/aeralia/errors/errors"
+	"github.com/aeralia/value"
 )
 
-type ComposeTranslate[Id any, Arg any] struct {
-	ComposeTranslatableT[Id, Arg]
+type ComposeTranslate[Arg any] struct {
+	ComposeTranslatableT[Arg]
 }
 
-func (t *ComposeTranslate[Id, Arg]) Translate(key any, arguments any) (string, error) {
+func (t *ComposeTranslate[Arg]) Translate(arguments any) (string, error) {
 
-	assertedKey, ok := key.(Id)
+	assertedValue, ok := value.TypeCompatible[Arg](arguments)
 	if !ok {
-		return "", errors.NewArgument("key", errors.NewTypeFromValue(assertedKey, key, nil))
+		return "", errors.NewArgument("value", errors.NewTypeFromValue(assertedValue, arguments, nil))
 	}
 
-	assertedValue, ok := arguments.(Arg)
-	if !ok {
-		return "", errors.NewArgument("value", errors.NewTypeFromValue(assertedValue, key, nil))
-	}
-
-	return t.TranslateT(assertedKey, assertedValue)
+	return t.TranslateT(assertedValue)
 }

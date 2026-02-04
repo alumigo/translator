@@ -1,7 +1,6 @@
 package translatable
 
 import (
-	"reflect"
 	"text/template"
 
 	"github.com/aeralia/i18n/translatable/tpl"
@@ -17,12 +16,12 @@ import (
 //
 //}
 
-func NewTypeTemplateEn() (TranslatableT[reflect.Type, any], error) {
+func NewTypeTemplateEn() (TranslatableT[any], error) {
 
 	return NewTypeTemplate(tpl.TemplateTypeEn)
 }
 
-func NewTypeTemplateGoEn() (TranslatableT[reflect.Type, any], error) {
+func NewTypeTemplateGoEn() (TranslatableT[any], error) {
 
 	return NewTypeTemplate(tpl.TemplateTypeEnGo)
 }
@@ -31,20 +30,20 @@ func NewTypeTemplateGoEn() (TranslatableT[reflect.Type, any], error) {
 //	*Template
 //}
 
-func NewTypeTemplate(file tpl.TemplateType) (TranslatableT[reflect.Type, any], error) {
+func NewTypeTemplate(file tpl.TemplateType) (TranslatableT[any], error) {
 
 	tmpl := template.New("type")
-	trans := NewTemplate(tmpl)
-	//result := &Type{
-	//	Template: trans,
-	//}
+	//trans := NewTemplateBlock[string, any, TranslatableT[any]](tmpl, func(t *template.Template) (TranslatableT[any], error) {
+	//	return NewTemplate[any](t), nil
+	//})
+	trans := NewTemplateBlock[any, TranslatableT[any]](tmpl, func(t *template.Template) (TranslatableT[any], error) {
+		return NewTemplate[any](t), nil
+	})
 
-	result := NewReflectType(trans)
+	result := NewType(trans)
 
 	tmpl.Funcs(template.FuncMap{
-		"type": func(ref any) (string, error) {
-			return result.Translate(ref, nil)
-		},
+		"type": result.Translate,
 	})
 
 	_, err := tmpl.ParseFS(tpl.Template, string(file))

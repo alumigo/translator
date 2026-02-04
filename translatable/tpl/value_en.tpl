@@ -1,69 +1,69 @@
 {{define "int"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "int8"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "int16"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "int32"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "int64"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uint"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uint8"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uint16"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uint32"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uint64"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "uintptr"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "float32"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "float64"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "complex64"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "complex128"}} 
-    {{- .Value -}}
+    {{- . -}}
 {{end}}
 
 {{define "string"}}  
-    {{- stringTruncate .Value -}}
+    {{- stringTruncate . -}}
 {{end}}
 
 {{define "bool" -}}
-    {{  .Value -}}
+    {{  . -}}
 {{end}}
 
 {{define "invalid"}}   
@@ -74,10 +74,10 @@
 
     {{- $lastIndex := itemsMax -}}
 
-    {{- type .Value -}}
+    {{- type . -}}
     {{- "[" -}}
 
-    {{- range $index, $value :=  .Value -}}
+    {{- range $index, $value :=  . -}}
 
         {{- if le $index $lastIndex -}}
             {{- value $value -}}
@@ -102,12 +102,12 @@
 
     {{- $lastIndex := itemsMax -}}
 
-    {{- type .Value -}}
+    {{- type . -}}
 
-    ( {{- len .Value -}} )
+    ( {{- len . -}} )
     {{- "[" -}}
 
-    {{- range $index, $value :=  .Value -}}
+    {{- range $index, $value :=  . -}}
 
         {{- if le $index $lastIndex -}}
             {{- value $value -}}
@@ -136,12 +136,12 @@
     {{- $lastIndex := itemsMax -}}
     {{- $index := 0 -}}
 
-    {{- type .Value -}}
+    {{- type . -}}
 
-    ( {{- len .Value -}} )
+    ( {{- len . -}} )
     {{- "[" -}}
 
-    {{- range $key, $value :=  .Value -}}
+    {{- range $key, $value :=  . -}}
 
         {{- if le $index $lastIndex -}}
             {{- value $key -}} : {{- value $value -}}
@@ -175,8 +175,8 @@
     {{- "object" -}}
 {{end}}
 
-{{define "ptr"}} 
-    {{- value (dereference .Value) -}}
+{{define "ptr"}}
+    {{- value (dereference .) -}}
 {{end}}
 
 {{define "unsafe.Pointer"}} 

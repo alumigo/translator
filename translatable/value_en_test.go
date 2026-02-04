@@ -214,11 +214,11 @@ func TestValueEnHandler(t *testing.T) {
 			types := function.OrPanic(NewTypeTemplateEn())
 
 			template := function.OrPanic(NewValueTemplateEn(func(value any) (string, error) {
-				return types.Translate(value, nil)
+				return types.Translate(value)
 			}))
 
 			ref := tc.value
-			result, err := template.Translate(ref, nil)
+			result, err := template.Translate(ref)
 			assert.Equal(t, tc.error, err)
 			assert.Equal(t, tc.result, result)
 		})

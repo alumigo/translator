@@ -12,7 +12,7 @@ import (
 //	*Template
 //}
 
-func NewValueTemplateEn(types func(value any) (string, error)) (TranslatableT[any, any], error) {
+func NewValueTemplateEn(types func(value any) (string, error)) (TranslatableT[any], error) {
 
 	return NewValueTemplate(tpl.TemplateNameValueEn, types)
 }
@@ -20,10 +20,12 @@ func NewValueTemplateEn(types func(value any) (string, error)) (TranslatableT[an
 func NewValueTemplate(
 	file tpl.TemplateName,
 	types func(value any) (string, error),
-) (TranslatableT[any, any], error) {
+) (TranslatableT[any], error) {
 
 	tmpl := template.New("value")
-	trans := NewTemplate(tmpl)
+	trans := NewTemplateBlock[any, TranslatableT[any]](tmpl, func(t *template.Template) (TranslatableT[any], error) {
+		return NewTemplate[any](t), nil
+	})
 
 	//result := &Value{
 	//	Template: trans,
@@ -32,10 +34,8 @@ func NewValueTemplate(
 	result := NewReflectValue(trans)
 
 	tmpl.Funcs(template.FuncMap{
-		"value": func(value any) (string, error) {
-			return result.Translate(value, nil)
-		},
-		"type": types,
+		"value": result.Translate,
+		"type":  types,
 		"stringTruncate": func(str string) string {
 			return strutil.Truncate(str, 10, "...")
 		},
@@ -60,6 +60,7 @@ func NewValueTemplate(
 			return a + b
 		},
 	})
+
 	//t, err := result.Translate(1, nil)
 	//_ = t
 	_, err := tmpl.ParseFS(tpl.Template, string(file))

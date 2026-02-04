@@ -1,14 +1,14 @@
 package translatable
 
 type Translatable interface {
-	Translate(key any, arguments any) (string, error)
+	Translate(arguments any) (string, error)
 }
 
-type TranslatableT[Id any, Arg any] interface {
+type TranslatableT[Arg any] interface {
 	Translatable
-	ComposeTranslatableT[Id, Arg]
+	ComposeTranslatableT[Arg]
 }
 
-type ComposeTranslatableT[Id any, Arg any] interface {
-	TranslateT(key Id, arguments Arg) (string, error)
+type ComposeTranslatableT[Arg any] interface {
+	TranslateT(arguments Arg) (string, error)
 }
