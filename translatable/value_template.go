@@ -77,7 +77,7 @@ func NewValueTemplate(
 //
 //	key := "invalid"
 //	if ref.IsValid() {
-//		key = ref.Kind().String()
+//		key = ref.ComposeTypeKind().String()
 //	}
 //
 //	return t.Translate(key, ref)

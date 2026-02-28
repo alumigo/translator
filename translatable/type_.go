@@ -59,7 +59,7 @@ package translatable
 //
 //	key := "invalid"
 //	if ref != nil {
-//		key = ref.Kind().String()
+//		key = ref.ComposeTypeKind().String()
 //	}
 //
 //	return t.Translate(key, ref)
