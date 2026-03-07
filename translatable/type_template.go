@@ -3,34 +3,24 @@ package translatable
 import (
 	"text/template"
 
-	"github.com/aeralia/i18n/translatable/tpl"
+	template2 "github.com/aeralia/i18n/template"
 )
-
-////go:embed type_en.go
-//var typeEn embed.FS
-
-//
-//func NewTypeEn() {
-//	t, err := template.ParseFS(typeEn)
-//	t.ExecuteTemplate()
-//
-//}
 
 func NewTypeTemplateEn() (TranslatableT[any], error) {
 
-	return NewTypeTemplate(tpl.TemplateTypeEn)
+	return NewTypeTemplate(template2.TemplateTypeEn)
 }
 
 func NewTypeTemplateGoEn() (TranslatableT[any], error) {
 
-	return NewTypeTemplate(tpl.TemplateTypeEnGo)
+	return NewTypeTemplate(template2.TemplateTypeEnGo)
 }
 
 //type Type struct {
 //	*Template
 //}
 
-func NewTypeTemplate(file tpl.TemplateType) (TranslatableT[any], error) {
+func NewTypeTemplate(file template2.TemplateType) (TranslatableT[any], error) {
 
 	tmpl := template.New("type")
 	//trans := NewTemplateBlock[string, any, TranslatableT[any]](tmpl, func(t *template.Template) (TranslatableT[any], error) {
@@ -46,7 +36,7 @@ func NewTypeTemplate(file tpl.TemplateType) (TranslatableT[any], error) {
 		"type": result.Translate,
 	})
 
-	_, err := tmpl.ParseFS(tpl.Template, string(file))
+	_, err := tmpl.ParseFS(template2.Template, string(file))
 
 	return result, err
 

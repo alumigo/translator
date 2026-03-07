@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"text/template"
 
-	"github.com/aeralia/i18n/translatable/tpl"
+	template2 "github.com/aeralia/i18n/template"
 	"github.com/gookit/goutil/strutil"
 )
 
@@ -14,11 +14,11 @@ import (
 
 func NewValueTemplateEn(types func(value any) (string, error)) (TranslatableT[any], error) {
 
-	return NewValueTemplate(tpl.TemplateNameValueEn, types)
+	return NewValueTemplate(template2.TemplateNameValueEn, types)
 }
 
 func NewValueTemplate(
-	file tpl.TemplateName,
+	file template2.TemplateName,
 	types func(value any) (string, error),
 ) (TranslatableT[any], error) {
 
@@ -63,7 +63,7 @@ func NewValueTemplate(
 
 	//t, err := result.Translate(1, nil)
 	//_ = t
-	_, err := tmpl.ParseFS(tpl.Template, string(file))
+	_, err := tmpl.ParseFS(template2.Template, string(file))
 
 	return result, err
 }
