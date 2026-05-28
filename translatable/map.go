@@ -76,31 +76,6 @@ func (receiver *Map[Data]) GetItemT(tag language.Tag) (Data, bool, error) {
 	return result, true, nil
 }
 
-//func (receiver *Map[Data]) SetItem(tag any, data any) error {
-//
-//	assertedTag, ok := tag.(language.Tag)
-//	if !ok {
-//		return errors.NewTypeFromValue(assertedTag, tag, nil)
-//	}
-//
-//	assertedData, ok := data.(Data)
-//	if !ok {
-//		return errors.NewTypeFromValue(assertedData, data, nil)
-//	}
-//
-//	return receiver.SetItemT(assertedTag, assertedData)
-//}
-
-//func (receiver *Map[Data]) GetItem(tag any) (any, bool, error) {
-//
-//	assertedData, ok := tag.(language.Tag)
-//	if !ok {
-//		return nil, false, errors.NewTypeFromValue(assertedData, tag, nil)
-//	}
-//
-//	return receiver.GetItemT(assertedData)
-//}
-
 func (receiver *Map[Data]) Delete(tag language.Tag) {
 
 	delete(receiver.languages, tag)
@@ -122,13 +97,6 @@ func (receiver *Map[Data]) Default() Data {
 
 	return receiver.defaultValue
 }
-
-//func (receiver *Map[Data]) Iterate(yield func(any, any) bool) {
-//
-//	receiver.IterateT(func(tag language.Tag, d Data) bool {
-//		return yield(tag, d)
-//	})
-//}
 
 func (receiver *Map[Data]) IterateT(yield func(language.Tag, Data) bool) {
 

@@ -80,12 +80,6 @@ func (t *TemplateBlock[Arg, Trans]) GetItemT(key string) (Trans, bool, error) {
 	return wrap, true, nil
 }
 
-// func (t *TemplateBlock[T]) IterateTZ(yield func(string, T, error) bool) {
-//
-//		for _, _, _ = range t.IterateTZ {
-//
-//		}
-//	}
 func (t *TemplateBlock[Arg, Trans]) IterateT(yield func(string, Trans) bool) {
 
 	for _, tpl := range t.Templates.Templates() {

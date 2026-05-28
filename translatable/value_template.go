@@ -8,10 +8,6 @@ import (
 	"github.com/gookit/goutil/strutil"
 )
 
-//type Value struct {
-//	*Template
-//}
-
 func NewValueTemplateEn(types func(value any) (string, error)) (TranslatableT[any], error) {
 
 	return NewValueTemplate(template2.TemplateNameValueEn, types)
@@ -26,10 +22,6 @@ func NewValueTemplate(
 	trans := NewTemplateBlock[any, TranslatableT[any]](tmpl, func(t *template.Template) (TranslatableT[any], error) {
 		return NewTemplate[any](t), nil
 	})
-
-	//result := &Value{
-	//	Template: trans,
-	//}
 
 	result := NewReflectValue(trans)
 
@@ -61,24 +53,7 @@ func NewValueTemplate(
 		},
 	})
 
-	//t, err := result.Translate(1, nil)
-	//_ = t
 	_, err := tmpl.ParseFS(template2.Template, string(file))
 
 	return result, err
 }
-
-//func (t *Value) TranslateValue(value any) (string, error) {
-//
-//	return t.TranslateReflection(reflect.ValueOf(value))
-//}
-//
-//func (t *Value) TranslateReflection(ref reflect.Value) (string, error) {
-//
-//	key := "invalid"
-//	if ref.IsValid() {
-//		key = ref.ComposeTypeKind().String()
-//	}
-//
-//	return t.Translate(key, ref)
-//}

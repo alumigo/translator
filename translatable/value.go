@@ -7,12 +7,6 @@ import (
 	"github.com/aeralia/value/container"
 )
 
-//type ReflectValueArgument struct {
-//	Type     reflect.Type
-//	Argument any
-//	Value    any
-//}
-
 type Value struct {
 	Translatable container.MapContainerT[string, TranslatableT[any]]
 }
