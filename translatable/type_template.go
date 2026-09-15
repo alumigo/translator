@@ -3,7 +3,7 @@ package translatable
 import (
 	"text/template"
 
-	template2 "github.com/aeralia/i18n/template"
+	template2 "github.com/alumigo/i18n/template"
 )
 
 func NewTypeTemplateEn() (TranslatableT[any], error) {

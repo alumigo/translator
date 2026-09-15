@@ -1,11 +1,12 @@
 package translatable
 
 import (
+	"github.com/alumigo/errors"
+
 	"fmt"
 	"text/template"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
 	"github.com/samber/lo"
 )
 
@@ -25,7 +26,7 @@ type TemplateBlock[Arg any, Trans TranslatableT[Arg]] struct {
 	Templates *template.Template
 	Wrapper   func(*template.Template) (Trans, error)
 	//
-	container.ComposeMapContainer[string, Trans]
+	container.ComposeAnyMap[string, Trans]
 	ComposeTranslate[lo.Entry[string, Arg]]
 }
 
@@ -39,7 +40,7 @@ func NewTemplateBlock[Arg any, Trans TranslatableT[Arg]](
 		Wrapper:   wrapper,
 	}
 
-	result.ComposeMapContainer = container.ComposeMapContainer[string, Trans]{
+	result.ComposeAnyMap = container.ComposeAnyMap[string, Trans]{
 		MapContainerT: result,
 	}
 

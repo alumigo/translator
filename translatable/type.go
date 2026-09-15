@@ -3,8 +3,9 @@ package translatable
 import (
 	"reflect"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/errors"
+
+	"github.com/alumigo/container"
 )
 
 type ReflectTypeArgument struct {

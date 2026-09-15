@@ -1,8 +1,9 @@
 package translatable
 
 import (
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/value"
+	"github.com/alumigo/errors"
+
+	"github.com/alumigo/value"
 )
 
 type ComposeTranslate[Arg any] struct {

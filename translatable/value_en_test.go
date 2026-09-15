@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/aeralia/function/function"
+	"github.com/alumigo/function/function"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )

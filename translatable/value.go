@@ -1,10 +1,11 @@
 package translatable
 
 import (
+	"github.com/alumigo/errors"
+
 	"reflect"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
 )
 
 type Value struct {

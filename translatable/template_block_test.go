@@ -4,7 +4,6 @@ import (
 	"testing"
 	template2 "text/template"
 
-	"github.com/aeralia/errors/errors"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )

@@ -1,7 +1,7 @@
 package translatable
 
 import (
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/container"
 	"github.com/samber/lo"
 	"golang.org/x/text/language"
 )
@@ -18,7 +18,7 @@ type Map[Data any] struct {
 	matcherOptions []language.MatchOption
 	matcher        language.Matcher
 
-	container.ComposeMapContainer[language.Tag, Data]
+	container.ComposeAnyMap[language.Tag, Data]
 }
 
 // TODO CHANGE TO CONTAINER
@@ -34,7 +34,7 @@ func NewMap[Data any](
 		languages:      lang,
 	}
 
-	result.ComposeMapContainer = container.ComposeMapContainer[language.Tag, Data]{
+	result.ComposeAnyMap = container.ComposeAnyMap[language.Tag, Data]{
 		MapContainerT: result,
 	}
 
