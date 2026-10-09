@@ -29,7 +29,7 @@ require (
 	github.com/alumigo/value v1.0.0
 	github.com/gookit/goutil v0.7.1
 	github.com/samber/lo v1.51.0
-	github.com/stretchr/testify v1.11.1
+	github.com/stretchr/testify v1.12.1
 	golang.org/x/text v0.27.0
 )
 
