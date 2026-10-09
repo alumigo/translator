@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/alumigo/function/function"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
@@ -211,9 +210,9 @@ func TestValueEnHandler(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			types := function.OrPanic(NewTypeTemplateEn())
+			types := function.ReturnOrPanic(NewTypeTemplateEn())
 
-			template := function.OrPanic(NewValueTemplateEn(func(value any) (string, error) {
+			template := function.ReturnOrPanic(NewValueTemplateEn(func(value any) (string, error) {
 				return types.Translate(value)
 			}))
 

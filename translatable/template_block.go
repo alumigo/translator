@@ -1,10 +1,10 @@
 package translatable
 
 import (
-	"github.com/alumigo/errors"
-
 	"fmt"
 	"text/template"
+
+	"github.com/alumigo/errors"
 
 	"github.com/alumigo/container"
 	"github.com/samber/lo"
@@ -22,11 +22,13 @@ var _ = func() TranslatableT[lo.Entry[string, int]] {
 	return &TemplateBlock[int, TranslatableT[int]]{}
 }()
 
+// TemplateBlock handle single template with multiple block.
 type TemplateBlock[Arg any, Trans TranslatableT[Arg]] struct {
 	Templates *template.Template
 	Wrapper   func(*template.Template) (Trans, error)
-	//
-	container.ComposeAnyMap[string, Trans]
+
+	container.ComposeGetItemFromTyped[string, Trans]
+	container.ComposeSetItemToTyped[string, Trans]
 	ComposeTranslate[lo.Entry[string, Arg]]
 }
 
@@ -40,9 +42,8 @@ func NewTemplateBlock[Arg any, Trans TranslatableT[Arg]](
 		Wrapper:   wrapper,
 	}
 
-	result.ComposeAnyMap = container.ComposeAnyMap[string, Trans]{
-		MapContainerT: result,
-	}
+	result.ComposeGetItemFromTyped.MapGetT = result
+	result.ComposeSetItemToTyped.MapSetT = result
 
 	result.ComposeTranslate = ComposeTranslate[lo.Entry[string, Arg]]{
 		ComposeTranslatableT: result,

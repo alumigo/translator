@@ -2,7 +2,6 @@ package translatable
 
 import (
 	"github.com/alumigo/errors"
-
 	"github.com/alumigo/value"
 )
 
@@ -14,7 +13,7 @@ func (t *ComposeTranslate[Arg]) Translate(arguments any) (string, error) {
 
 	assertedValue, ok := value.TypeCompatible[Arg](arguments)
 	if !ok {
-		return "", errors.NewArgument("value", errors.NewTypeFromValue(assertedValue, arguments, nil))
+		return "", errors.NewTypeFromValue(assertedValue, arguments, nil)
 	}
 
 	return t.TranslateT(assertedValue)

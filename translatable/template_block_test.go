@@ -2,8 +2,9 @@ package translatable
 
 import (
 	"testing"
-	template2 "text/template"
+	"text/template"
 
+	"github.com/alumigo/errors"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
@@ -45,11 +46,11 @@ func TestTypeEnHandler(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			tmpl := template2.New("name")
+			tmpl := template.New("name")
 			_, err := tmpl.Parse(tc.template)
 			assert.NoError(t, err)
 
-			block := NewTemplateBlock[any](tmpl, func(template *template2.Template) (TranslatableT[any], error) {
+			block := NewTemplateBlock[any](tmpl, func(template *template.Template) (TranslatableT[any], error) {
 				return NewTemplate[any](template), nil
 			})
 

@@ -33,8 +33,8 @@ func (this *Value) TranslateT(value any) (string, error) {
 		key = rt.Kind().String()
 	}
 
-	t, ok, err := this.Translatable.GetItemT(key)
-	if !ok {
+	t, ok2, err := this.Translatable.GetItemT(key)
+	if !ok2 {
 		return "", errors.NewNotFound(key)
 	}
 	if err != nil {
@@ -42,8 +42,8 @@ func (this *Value) TranslateT(value any) (string, error) {
 	}
 
 	return t.Translate(value)
-
 }
+
 func (this *Value) Translate(value any) (string, error) {
 
 	return this.TranslateT(value)

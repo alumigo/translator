@@ -6,19 +6,14 @@ import (
 	"golang.org/x/text/language"
 )
 
-// TODO REMOVE
-var _ = func() container.MapContainerT[language.Tag, any] {
-
-	return &Map[any]{}
-}()
-
 type Map[Data any] struct {
 	languages      map[language.Tag]Data
 	defaultValue   Data
 	matcherOptions []language.MatchOption
 	matcher        language.Matcher
 
-	container.ComposeAnyMap[language.Tag, Data]
+	container.ComposeGetItemFromTyped[language.Tag, Data]
+	container.ComposeSetItemToTyped[language.Tag, Data]
 }
 
 // TODO CHANGE TO CONTAINER
@@ -34,9 +29,8 @@ func NewMap[Data any](
 		languages:      lang,
 	}
 
-	result.ComposeAnyMap = container.ComposeAnyMap[language.Tag, Data]{
-		MapContainerT: result,
-	}
+	result.ComposeGetItemFromTyped.MapGetT = result
+	result.ComposeSetItemToTyped.MapSetT = result
 
 	result.RefreshMatcher()
 

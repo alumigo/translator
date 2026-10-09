@@ -3,9 +3,8 @@ package translatable
 import (
 	"reflect"
 
-	"github.com/alumigo/errors"
-
 	"github.com/alumigo/container"
+	"github.com/alumigo/errors"
 )
 
 type ReflectTypeArgument struct {
@@ -38,8 +37,8 @@ func (this *Type) TranslateT(value any) (string, error) {
 		key = rt.Kind().String()
 	}
 
-	t, ok, err := this.Translatable.GetItemT(key)
-	if !ok {
+	t, ok2, err := this.Translatable.GetItemT(key)
+	if !ok2 {
 		return "", errors.NewNotFound(key)
 	}
 	if err != nil {
