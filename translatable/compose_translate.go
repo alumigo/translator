@@ -2,7 +2,7 @@ package translatable
 
 import (
 	"github.com/alumigo/errors"
-	"github.com/alumigo/value"
+	"github.com/alumigo/types"
 )
 
 type ComposeTranslate[Arg any] struct {
@@ -11,7 +11,7 @@ type ComposeTranslate[Arg any] struct {
 
 func (t *ComposeTranslate[Arg]) Translate(arguments any) (string, error) {
 
-	assertedValue, ok := value.TypeCompatible[Arg](arguments)
+	assertedValue, ok := types.IsCompatible[Arg](arguments)
 	if !ok {
 		return "", errors.NewTypeFromValue(assertedValue, arguments, nil)
 	}

@@ -49,6 +49,9 @@ func (receiver *Map[Data]) Get() any {
 
 func (receiver *Map[Data]) SetItemT(tag language.Tag, data Data) error {
 
+	if receiver.languages == nil {
+		receiver.languages = make(map[language.Tag]Data)
+	}
 	receiver.languages[tag] = data
 	receiver.RefreshMatcher()
 	return nil

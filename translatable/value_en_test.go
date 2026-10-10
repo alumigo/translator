@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/alumigo/function"
 	"github.com/samber/lo"
 	"github.com/stretchr/testify/assert"
 )
