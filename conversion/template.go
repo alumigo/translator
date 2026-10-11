@@ -10,6 +10,7 @@ import (
 type Template[Arg any] struct {
 	Templates *template.Template
 	conversion.ComposeConversion[string]
+	conversion.ComposeConversionParameter[Arg, string]
 }
 
 func NewTemplate[Arg any](
@@ -21,6 +22,7 @@ func NewTemplate[Arg any](
 	}
 
 	result.ComposeConversion.ComposeConversionPart = result
+	result.ComposeConversionParameter.ComposeParamTPart = result
 	return result
 }
 
@@ -39,11 +41,11 @@ func (this *Template[Arg]) ConvertT(value any) (string, bool, error) {
 		return "", false, nil
 	}
 
-	result, err := this.Translate(arg)
+	result, err := this.ConvertParamT(arg)
 	return result, err == nil, err
 }
 
-func (this *Template[Arg]) Translate(value Arg) (string, error) {
+func (this *Template[Arg]) ConvertParamT(value Arg) (string, error) {
 
 	buffer := &bytes.Buffer{}
 	err := this.Templates.Execute(buffer, value)

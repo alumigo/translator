@@ -18,6 +18,7 @@ type TemplateBlock[Arg any, WrapperParam any] struct {
 
 	container.ComposeGetItemFromTyped[string, Conversion[WrapperParam]]
 	conversion.ComposeConversion[string]
+	conversion.ComposeConversionParameter[lo.Entry[string, Arg], string]
 }
 
 func NewTemplateBlock[Arg any, WrapperParam any](
@@ -31,11 +32,12 @@ func NewTemplateBlock[Arg any, WrapperParam any](
 	}
 
 	result.ComposeGetItemFromTyped.MapGetT = result
+	result.ComposeConversionParameter.ComposeParamTPart = result
 
 	return result
 }
 
-func (this *TemplateBlock[Arg, Trans]) Translate(arguments lo.Entry[string, Arg]) (string, error) {
+func (this *TemplateBlock[Arg, Trans]) ConvertParamT(arguments lo.Entry[string, Arg]) (string, error) {
 
 	tpl := this.Templates.Lookup(arguments.Key)
 	if tpl == nil {
@@ -62,7 +64,7 @@ func (this *TemplateBlock[Arg, Trans]) ConvertT(value any) (string, bool, error)
 		return "", false, nil
 	}
 
-	result, err := this.Translate(arg)
+	result, err := this.ConvertParamT(arg)
 	return result, err == nil, err
 
 }
