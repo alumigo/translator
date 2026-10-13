@@ -4,6 +4,7 @@ import (
 	"testing"
 	"text/template"
 
+	template2 "github.com/alumigo/strings/template"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -57,7 +58,7 @@ func TestTemplate(t *testing.T) {
 
 		t.Run(tc.name, func(t *testing.T) {
 
-			tmpl := template.New("name")
+			tmpl := template2.NewText(template.New("name"))
 			{
 				_, err := tmpl.Parse(tc.template)
 				assert.NoError(t, err)

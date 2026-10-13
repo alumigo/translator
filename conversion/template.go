@@ -2,19 +2,19 @@ package conversion
 
 import (
 	"bytes"
-	"text/template"
 
 	"github.com/alumigo/conversion"
+	"github.com/alumigo/strings/template"
 )
 
 type Template[Arg any] struct {
-	Templates *template.Template
+	Templates template.Template
 	conversion.ComposeConversion[string]
 	conversion.ComposeConversionParameter[Arg, string]
 }
 
 func NewTemplate[Arg any](
-	Templates *template.Template,
+	Templates template.Template,
 ) *Template[Arg] {
 
 	result := &Template[Arg]{
@@ -41,13 +41,13 @@ func (this *Template[Arg]) ConvertT(value any) (string, bool, error) {
 		return "", false, nil
 	}
 
-	result, err := this.ConvertParamT(arg)
+	result /* ok1,*/, err := this.ConvertParamT(arg)
 	return result, err == nil, err
 }
 
-func (this *Template[Arg]) ConvertParamT(value Arg) (string, error) {
+func (this *Template[Arg]) ConvertParamT(value Arg) (string /*bool, */, error) {
 
 	buffer := &bytes.Buffer{}
 	err := this.Templates.Execute(buffer, value)
-	return buffer.String(), err
+	return buffer.String() /*err == nil,*/, err
 }

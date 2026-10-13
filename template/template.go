@@ -1,15 +1,24 @@
 package template
 
-import "embed"
+import _ "embed"
 
-type TemplateType string
+//type TemplateType string
 
-const TemplateTypeEn TemplateType = "type_en.tpl"
-const TemplateTypeEnGo TemplateType = "type_en_go.tpl"
+//const TemplateTypeEn string = "type_en.tpl"
+//const TemplateTypeEnGo string = "type_en_go.tpl"
 
-type TemplateName string
+//type TemplateName string
 
-const TemplateNameValueEn TemplateName = "value_en.tpl"
+// const TemplateNameValueEn string = "value_en.tpl"
+//
+////go:embed *.tpl
+//var Template embed.FS
 
-//go:embed *.tpl
-var Template embed.FS
+//go:embed type_en.tpl
+var TypeEn string
+
+//go:embed type_en_go.tpl
+var TypeEnGo string
+
+//go:embed value_en.tpl
+var ValueEn string
