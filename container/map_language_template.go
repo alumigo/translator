@@ -34,7 +34,7 @@ type MapLanguageTemplate[Value any] struct {
 //	}
 //}
 
-func NewMap[Value any](
+func NewMapLanguage[Value any](
 	languages map[language.Tag]Value,
 	//defaultValue *Value,
 	options []language.MatchOption,
@@ -64,18 +64,18 @@ func NewMap[Value any](
 	return result
 }
 
-func NewMapWithDefault[Value any](
+func NewMapLanguageWithDefault[Value any](
 	languages map[language.Tag]Value,
 	defaultValue *Value,
 	options []language.MatchOption,
 ) *MapLanguageTemplate[Value] {
 
-	maps := NewMap[Value](languages, options)
+	maps := NewMapLanguage[Value](languages, options)
 	_ = maps.Default().Set(defaultValue)
 	return maps
 }
 
-func NewMapKeyLanguage[KeyParameter any](
+func NewMapLanguageFromTemplateKey[KeyParameter any](
 	tmpl template2.Template,
 	defaultLanguage language.Tag,
 	includeParent bool,
@@ -97,12 +97,12 @@ func NewMapKeyLanguage[KeyParameter any](
 		result := conversion2.NewTemplate[KeyParameter](v)
 		maps[tag] = result
 
-		if tag == defaultLanguage {
+		if defaultLanguage != language.Und && tag == defaultLanguage {
 			defaults = result
 		}
 	}
 
-	mapped := NewMap(maps, options)
+	mapped := NewMapLanguage(maps, options)
 	if defaults != nil {
 		_ = mapped.Default().Set(defaults)
 	}

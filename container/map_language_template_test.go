@@ -58,7 +58,7 @@ func TestMap(t *testing.T) {
 
 			{ // ctor
 
-				maps := NewMap(tc.paramData, new("default"), nil)
+				maps := NewMapLanguage(tc.paramData, new("default"), nil)
 
 				assert.Equal(t, maps.Get(), tc.paramData)
 
@@ -78,7 +78,7 @@ func TestMap(t *testing.T) {
 			}
 			{ // setter
 
-				maps := NewMap(nil, new("default"), nil)
+				maps := NewMapLanguage(nil, new("default"), nil)
 
 				for k, v := range tc.paramData {
 					assert.NoError(t, maps.SetItem(k, v))
