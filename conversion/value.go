@@ -40,17 +40,7 @@ func NewValueEn() (result *Value, _ error) {
 		return nil, err
 	}
 
-	tmpl, err := tpl.NewValueEnDefault(nil, func(a any) (string, error) {
-		str, err1 := types.ConvertParam(a)
-		//if !ok {
-		//	return "", errors.NewConversionFromValue(a, "")
-		//}
-		if err1 != nil {
-			return "", err1
-		}
-		return str, nil
-
-	})
+	tmpl, err := tpl.NewValueEnDefault(nil, types.ConvertParam)
 	if err != nil {
 		return nil, err
 	}
@@ -75,7 +65,6 @@ func (this *Value) ConvertParamT(value any) (string, error) {
 	t, ok2, err := this.Translatable.GetItemT(key)
 	if !ok2 {
 		return "", errors.NewKey(key, errors.NewNotFound())
-		//return "", false, err
 	}
 	if err != nil {
 		return "", err

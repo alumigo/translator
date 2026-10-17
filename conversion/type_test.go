@@ -188,7 +188,6 @@ func TestTypeEnHandler(t *testing.T) {
 func TestTypeGoEnHandler(t *testing.T) {
 
 	type TestInterface interface{}
-	//var Interface TestInterface
 
 	type Test struct {
 		Name       string
@@ -341,9 +340,8 @@ func TestTypeGoEnHandler(t *testing.T) {
 			template, err := NewTypeEnGo()
 			assert.NoError(t, err)
 
-			result /*ok, */, err2 := template.ConvertParam(tc.value)
-			// TODO ASSERT "OK"
-			//_ = ok
+			result, err2 := template.ConvertParam(tc.value)
+
 			assert.Equal(t, tc.error, err2)
 			assert.Equal(t, tc.result, result)
 		})

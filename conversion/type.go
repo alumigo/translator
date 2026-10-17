@@ -34,9 +34,7 @@ func NewTypeTemplate(tmpl template.Template) (*Type, error) {
 
 func NewTypeEn() (result *Type, _ error) {
 
-	tmpl, err := tpl.NewTypeEn(nil) /* func(a any) (string, error) {
-		return result.ConvertParamT(a)
-	}*/
+	tmpl, err := tpl.NewTypeEn(nil)
 	if err != nil {
 		return nil, err
 	}
@@ -48,9 +46,7 @@ func NewTypeEn() (result *Type, _ error) {
 
 func NewTypeEnGo() (result *Type, _ error) {
 
-	tmpl, err := tpl.NewTypeEnGo(nil) /*, func(a any) (string, error) {
-		return result.ConvertParamT(a)
-	}*/
+	tmpl, err := tpl.NewTypeEnGo(nil)
 	if err != nil {
 		return nil, err
 	}
@@ -73,13 +69,12 @@ func (this *Type) ConvertParamT(value any) (string, error) {
 	}
 
 	t, ok2, err := this.Translatable.GetItemT(key)
-	if !ok2 || err != nil {
-		//return "", false, err
+	if err != nil {
+		return "", err
+	}
+	if !ok2 {
 		return "", errors.NewKey(key, errors.NewNotFound())
 	}
-	//if err != nil {
-	//	return "", false, err
-	//}
 
 	return t.ConvertParamT(rt)
 

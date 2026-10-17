@@ -12,9 +12,6 @@ import (
 
 func TestValueEnHandler(t *testing.T) {
 
-	type TestInterface interface{}
-	//var Interface TestInterface
-
 	type Test struct {
 		Name       string
 		Age        int

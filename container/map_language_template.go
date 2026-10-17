@@ -20,25 +20,9 @@ type MapLanguageTemplate[Value any] struct {
 	container.ComposeSetToTyped[map[language.Tag]Value]
 }
 
-//func MapOptionDefault[Value any](v Value) func(*Map[Value]) {
-//
-//	return func(m *Map[Value]) {
-//		_ = m.Default().Set(v)
-//	}
-//}
-//
-//func MapOptionMatcher[Value any](options []language.MatchOption) func(*Map[Value]) {
-//
-//	return func(m *Map[Value]) {
-//		m.SetMatcherOptions(options)
-//	}
-//}
-
 func NewMapLanguage[Value any](
 	languages map[language.Tag]Value,
-	//defaultValue *Value,
 	options []language.MatchOption,
-	// options ...func(*Map[Value]),
 ) *MapLanguageTemplate[Value] {
 
 	result := &MapLanguageTemplate[Value]{
@@ -49,14 +33,6 @@ func NewMapLanguage[Value any](
 	result.ComposeSetToTyped.SetT = result
 	result.ComposeGetItemFromTyped.MapGetT = result
 
-	//if defaultValue != nil {
-	//	_ = result.defaultValue.Set(*defaultValue)
-	//}
-
-	//for _, option := range options {
-	//	option(result)
-	//}
-
 	result.SetMatcherOptions(options)
 
 	result.RefreshMatcher()
@@ -66,12 +42,12 @@ func NewMapLanguage[Value any](
 
 func NewMapLanguageWithDefault[Value any](
 	languages map[language.Tag]Value,
-	defaultValue *Value,
+	defaultValue Value,
 	options []language.MatchOption,
 ) *MapLanguageTemplate[Value] {
 
 	maps := NewMapLanguage[Value](languages, options)
-	_ = maps.Default().Set(defaultValue)
+	_ = maps.Default().SetT(defaultValue)
 	return maps
 }
 
@@ -109,36 +85,6 @@ func NewMapLanguageFromTemplateKey[KeyParameter any](
 
 	return mapped, nil
 }
-
-//
-//func NewMapKeyName[KeyParameter any](
-//	tmpl template2.Template,
-//	defaultName string,
-//	options []language.MatchOption,
-//) (*Map[conversion.Parameter[KeyParameter]], error) {
-//
-//	var defaults conversion.Parameter[KeyParameter]
-//	maps := make(map[string]conversion.Parameter[KeyParameter])
-//
-//	for _, v := range template2.Subtemplates(tmpl) {
-//
-//		subName := v.Name()
-//
-//		result := conversion2.NewTemplate[KeyParameter](v)
-//		maps[subName] = result
-//
-//		if subName == defaultName {
-//			defaults = result
-//		}
-//	}
-//
-//	mapped := NewMap(maps, options)
-//	if defaults != nil {
-//		_ = mapped.Default().Set(defaults)
-//	}
-//
-//	return mapped, nil
-//}
 
 func (this *MapLanguageTemplate[Data]) GetMatcherOptions() []language.MatchOption {
 
