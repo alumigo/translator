@@ -5,8 +5,8 @@ import (
 
 	"github.com/alumigo/container"
 	"github.com/alumigo/errors"
-	tpl "github.com/alumigo/i18n/template"
 	"github.com/alumigo/template"
+	tpl "github.com/alumigo/translator/template"
 )
 
 type Type struct {

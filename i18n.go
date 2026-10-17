@@ -1,18 +1,18 @@
-package i18n
+package translator
 
 import (
 	"golang.org/x/text/language"
 )
 
-type TranslateT[From any, To any] interface {
-	ComposeTranslateT[From, To]
-	Translate
+type TranslatorT[From any, To any] interface {
+	ComposeTranslatorT[From, To]
+	Translator
 }
 
-type Translate interface {
+type Translator interface {
 	Translate(any, language.Tag) (any, bool, error)
 }
 
-type ComposeTranslateT[From any, To any] interface {
+type ComposeTranslatorT[From any, To any] interface {
 	TranslateT(From, language.Tag) (To, bool, error)
 }

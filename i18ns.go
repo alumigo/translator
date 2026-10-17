@@ -1,10 +1,10 @@
-package i18n
+package translator
 
 import (
 	"golang.org/x/text/language"
 )
 
-type Translates []Translate
+type Translates []Translator
 
 func (this Translates) Translate(value any, lang language.Tag) (any, bool, error) {
 

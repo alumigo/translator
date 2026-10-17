@@ -7,7 +7,7 @@ import (
 	template2 "github.com/alumigo/template"
 
 	"github.com/alumigo/container"
-	tpl "github.com/alumigo/i18n/template"
+	tpl "github.com/alumigo/translator/template"
 )
 
 type Value struct {

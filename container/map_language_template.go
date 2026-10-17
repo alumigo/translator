@@ -3,8 +3,8 @@ package container
 import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
-	conversion2 "github.com/alumigo/i18n/conversion"
 	template2 "github.com/alumigo/template"
+	conversion2 "github.com/alumigo/translator/conversion"
 	"github.com/samber/lo"
 	"golang.org/x/text/language"
 )
