@@ -4,9 +4,9 @@ import (
 	"golang.org/x/text/language"
 )
 
-type Translates []Translator
+type Translators []Translator
 
-func (this Translates) Translate(value any, lang language.Tag) (any, bool, error) {
+func (this Translators) Translate(value any, lang language.Tag) (any, bool, error) {
 
 	for _, h := range this {
 
