@@ -4,7 +4,7 @@ import (
 	"reflect"
 
 	"github.com/alumigo/errors"
-	template2 "github.com/alumigo/strings/template"
+	template2 "github.com/alumigo/template"
 
 	"github.com/alumigo/container"
 	tpl "github.com/alumigo/i18n/template"

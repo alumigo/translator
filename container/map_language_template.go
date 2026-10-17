@@ -4,7 +4,7 @@ import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
 	conversion2 "github.com/alumigo/i18n/conversion"
-	template2 "github.com/alumigo/strings/template"
+	template2 "github.com/alumigo/template"
 	"github.com/samber/lo"
 	"golang.org/x/text/language"
 )

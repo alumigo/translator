@@ -4,7 +4,7 @@ import (
 	"bytes"
 
 	"github.com/alumigo/conversion"
-	"github.com/alumigo/strings/template"
+	"github.com/alumigo/template"
 )
 
 type Template[Arg any] struct {

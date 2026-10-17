@@ -1,7 +1,7 @@
 package conversion
 
 import (
-	"github.com/alumigo/strings/template"
+	"github.com/alumigo/template"
 )
 
 func NewTemplateBlock[Arg any](

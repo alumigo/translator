@@ -17,6 +17,7 @@ replace (
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/sonic => ../sonic
 	github.com/alumigo/strings => ../strings
+	github.com/alumigo/template => ../template
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
 	github.com/alumigo/wrapper => ../wrapper
@@ -27,7 +28,7 @@ require (
 	github.com/alumigo/conversion v0.0.0-00010101000000-000000000000
 	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
 	github.com/alumigo/function v0.0.0-00010101000000-000000000000
-	github.com/alumigo/strings v0.0.0-00010101000000-000000000000
+	github.com/alumigo/template v0.0.0-00010101000000-000000000000
 	github.com/gookit/goutil v0.8.1
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1

@@ -22,6 +22,12 @@ func NewMap[Arg any](
 		Map: container.NewMap(value),
 	}
 
+	result.Map.ComposeSetItemToTyped.MapSetT = result
+	result.Map.ComposeGetItemFromTyped.MapGetT = result
+	result.Map.ComposeDeleteItemFromTyped.MapDeleteT = result
+	result.Map.ComposeSetToTyped.SetT = result
+	result.Map.ComposeGetFromTyped.GetT = result
+
 	result.ComposeConversion.ComposeConversionPart = result
 	result.ComposeConversionParameter.ComposeParamTPart = result
 

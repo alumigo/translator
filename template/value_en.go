@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"text/template"
 
-	template2 "github.com/alumigo/strings/template"
+	template2 "github.com/alumigo/template"
 	"github.com/gookit/goutil/strutil"
 )
 

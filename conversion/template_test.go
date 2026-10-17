@@ -4,7 +4,7 @@ import (
 	"testing"
 	"text/template"
 
-	template2 "github.com/alumigo/strings/template"
+	template2 "github.com/alumigo/template"
 	"github.com/stretchr/testify/assert"
 )
 
