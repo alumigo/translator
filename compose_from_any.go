@@ -5,16 +5,16 @@ import (
 )
 
 type ComposeFromAny[From any, To any] struct {
-	TranslatorFromTo interface {
-		TranslateFromTo(From, language.Tag) (To, bool, error)
+	Translator interface {
+		Translate(From, language.Tag) (To, bool, error)
 	}
 }
 
-func (this ComposeFromAny[From, To]) Translate(
+func (this ComposeFromAny[From, To]) TranslateAny(
 	from any,
 	lang language.Tag,
 ) (any, bool, error) {
 
-	return TranslateForFrom[From, To](this.TranslatorFromTo, from, lang)
+	return TranslateForFrom[From, To](this.Translator, from, lang)
 
 }

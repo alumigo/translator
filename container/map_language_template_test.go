@@ -69,7 +69,7 @@ func TestMap(t *testing.T) {
 					assert.Equal(t, tc.resultErr, err)
 				}
 				{
-					result, ok, err := maps.GetItemT(tc.paramGet)
+					result, ok, err := maps.GetItem(tc.paramGet)
 					assert.Equal(t, tc.resultGet, result)
 					assert.Equal(t, tc.resultOk, ok)
 					assert.Equal(t, tc.resultErr, err)
@@ -93,7 +93,7 @@ func TestMap(t *testing.T) {
 					assert.Equal(t, tc.resultErr, err)
 				}
 				{
-					result, ok, err := maps.GetItemT(tc.paramGet)
+					result, ok, err := maps.GetItem(tc.paramGet)
 					assert.Equal(t, tc.resultGet, result)
 					assert.Equal(t, tc.resultOk, ok)
 					assert.Equal(t, tc.resultErr, err)

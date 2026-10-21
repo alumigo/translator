@@ -4,13 +4,13 @@ import (
 	"golang.org/x/text/language"
 )
 
-type Translators []Translator
+type TranslatorsAny []TranslatorAny
 
-func (this Translators) Translate(value any, lang language.Tag) (any, bool, error) {
+func (this TranslatorsAny) TranslateAny(value any, lang language.Tag) (any, bool, error) {
 
 	for _, h := range this {
 
-		result, ok, err := h.Translate(value, lang)
+		result, ok, err := h.TranslateAny(value, lang)
 		if ok || err != nil {
 			return result, ok, err
 		}

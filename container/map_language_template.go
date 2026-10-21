@@ -102,7 +102,7 @@ func (this *MapLanguageTemplate[Data]) Default() *container.StdValue[Data] {
 	return this.defaultValue
 }
 
-func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, error) {
+func (this *MapLanguageTemplate[Data]) GetItem(tag language.Tag) (Data, bool, error) {
 
 	// direct access
 	value, ok, err := this.containerMap.GetItem(tag)
@@ -128,7 +128,7 @@ func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, e
 	return value, false, nil
 }
 
-func (this *MapLanguageTemplate[Data]) SetItemT(tag language.Tag, value Data) error {
+func (this *MapLanguageTemplate[Data]) SetItem(tag language.Tag, value Data) error {
 
 	err := this.containerMap.SetItem(tag, value)
 	this.RefreshMatcher()

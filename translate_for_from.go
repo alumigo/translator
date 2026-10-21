@@ -4,7 +4,7 @@ import "golang.org/x/text/language"
 
 func TranslateForFrom[From any, To any](
 	translator interface {
-		TranslateFromTo(From, language.Tag) (To, bool, error)
+		Translate(From, language.Tag) (To, bool, error)
 	},
 	err any,
 	lang language.Tag,
@@ -12,7 +12,7 @@ func TranslateForFrom[From any, To any](
 
 	asserted, ok := err.(From)
 	if ok {
-		return translator.TranslateFromTo(asserted, lang)
+		return translator.Translate(asserted, lang)
 	}
 
 	var to To

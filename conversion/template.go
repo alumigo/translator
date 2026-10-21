@@ -26,6 +26,8 @@ func NewTemplate[Arg any](
 
 	//result.ComposeConvertTo.ComposeConversionPart = result
 	result.ComposeConvertToType.Conversion = result
+	result.ComposeAcceptAnyToType.Conversion = result
+	result.ComposeIterableSelf.Conversion = result
 	return result
 }
 
