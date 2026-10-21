@@ -10,7 +10,7 @@ import (
 
 func TestMapCompatibility(t *testing.T) {
 
-	var ContainerT container.MapContainerT[language.Tag, any]
+	var ContainerT container.MapContainer[language.Tag, any]
 	ContainerT = &MapLanguageTemplate[any]{}
 	_ = ContainerT
 
@@ -60,10 +60,10 @@ func TestMap(t *testing.T) {
 
 				maps := NewMapLanguageWithDefault(tc.paramData, "default", nil)
 
-				assert.Equal(t, maps.Get(), tc.paramData)
+				assert.Equal(t, maps.GetAny(), tc.paramData)
 
 				{
-					result, ok, err := maps.GetItem(tc.paramGet)
+					result, ok, err := maps.GetItemAny(tc.paramGet)
 					assert.Equal(t, tc.resultGet, result)
 					assert.Equal(t, tc.resultOk, ok)
 					assert.Equal(t, tc.resultErr, err)
@@ -81,13 +81,13 @@ func TestMap(t *testing.T) {
 				maps := NewMapLanguageWithDefault(nil, "default", nil)
 
 				for k, v := range tc.paramData {
-					assert.NoError(t, maps.SetItem(k, v))
+					assert.NoError(t, maps.SetItemAny(k, v))
 				}
 
-				assert.Equal(t, maps.Get(), tc.paramData)
+				assert.Equal(t, maps.GetAny(), tc.paramData)
 
 				{
-					result, ok, err := maps.GetItem(tc.paramGet)
+					result, ok, err := maps.GetItemAny(tc.paramGet)
 					assert.Equal(t, tc.resultGet, result)
 					assert.Equal(t, tc.resultOk, ok)
 					assert.Equal(t, tc.resultErr, err)

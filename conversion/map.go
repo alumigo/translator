@@ -21,11 +21,11 @@ func NewMap[Arg any](
 		Map: container.NewMap(value),
 	}
 
-	result.Map.ComposeSetItemToTyped.MapSetT = result
+	result.Map.ComposeSetItemToTyped.MapSet = result
 	result.Map.ComposeGetItemFromTyped.MapGetT = result
-	result.Map.ComposeDeleteItemFromTyped.MapDeleteT = result
-	result.Map.ComposeSetToTyped.SetT = result
-	result.Map.ComposeGetFromTyped.GetT = result
+	result.Map.ComposeDeleteItemFromTyped.MapDelete = result
+	result.Map.ComposeSetToTyped.Set = result
+	result.Map.ComposeGetFromTyped.Get = result
 
 	//result.ComposeConvertTo.ComposeConversionPart = result
 	result.ComposeConvertToType.Conversion = result
@@ -35,7 +35,7 @@ func NewMap[Arg any](
 
 func (this *Map[Arg]) Convert(arguments lo.Entry[string, Arg]) (string, bool, error) {
 
-	tpl, ok, err := this.Map.GetItemT(arguments.Key)
+	tpl, ok, err := this.Map.GetItem(arguments.Key)
 	if !ok || err != nil {
 		return "", ok, err
 	}

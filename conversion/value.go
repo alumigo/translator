@@ -10,11 +10,11 @@ import (
 )
 
 type Value struct {
-	Translatable container.MapGetT[string, Conversion[any]]
+	Translatable container.MapGet[string, Conversion[any]]
 }
 
 func NewValue(
-	templates container.MapGetT[string, Conversion[any]],
+	templates container.MapGet[string, Conversion[any]],
 ) *Value {
 
 	return &Value{
@@ -61,7 +61,7 @@ func (this *Value) Convert(value any) (string, bool, error) {
 		key = rt.Kind().String()
 	}
 
-	t, ok2, err := this.Translatable.GetItemT(key)
+	t, ok2, err := this.Translatable.GetItem(key)
 	if !ok2 || err != nil {
 		return "", ok2, err
 	}

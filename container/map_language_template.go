@@ -30,7 +30,7 @@ func NewMapLanguage[Value any](
 		matcherOptions: nil,
 		containerMap:   container.NewMap[language.Tag, Value](languages),
 	}
-	result.ComposeSetToTyped.SetT = result
+	result.ComposeSetToTyped.Set = result
 	result.ComposeGetItemFromTyped.MapGetT = result
 
 	result.SetMatcherOptions(options)
@@ -47,7 +47,7 @@ func NewMapLanguageWithDefault[Value any](
 ) *MapLanguageTemplate[Value] {
 
 	maps := NewMapLanguage[Value](languages, options)
-	_ = maps.Default().SetT(defaultValue)
+	_ = maps.Default().Set(defaultValue)
 	return maps
 }
 
@@ -80,7 +80,7 @@ func NewMapLanguageFromTemplateKey[KeyParameter any](
 
 	mapped := NewMapLanguage(maps, options)
 	if defaults != nil {
-		_ = mapped.Default().Set(defaults)
+		_ = mapped.Default().SetAny(defaults)
 	}
 
 	return mapped, nil
@@ -105,7 +105,7 @@ func (this *MapLanguageTemplate[Data]) Default() *container.StdValue[Data] {
 func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, error) {
 
 	// direct access
-	value, ok, err := this.containerMap.GetItemT(tag)
+	value, ok, err := this.containerMap.GetItem(tag)
 	if err != nil || ok {
 		return value, ok, err
 	}
@@ -113,7 +113,7 @@ func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, e
 	// matcher access
 	match, _, confidence := this.matcher.Match(tag)
 
-	value, ok, err = this.containerMap.GetItemT(tag)
+	value, ok, err = this.containerMap.GetItem(tag)
 	if err != nil || ok {
 		return value, ok, err
 	}
@@ -121,7 +121,7 @@ func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, e
 	if confidence == language.No || match == language.Und {
 
 		if this.defaultValue.IsSet() {
-			return this.defaultValue.GetT(), true, nil
+			return this.defaultValue.Get(), true, nil
 		}
 	}
 
@@ -130,27 +130,27 @@ func (this *MapLanguageTemplate[Data]) GetItemT(tag language.Tag) (Data, bool, e
 
 func (this *MapLanguageTemplate[Data]) SetItemT(tag language.Tag, value Data) error {
 
-	err := this.containerMap.SetItemT(tag, value)
+	err := this.containerMap.SetItem(tag, value)
 	this.RefreshMatcher()
 	return err
 }
 
-func (this *MapLanguageTemplate[Data]) SetT(tag map[language.Tag]Data) error {
+func (this *MapLanguageTemplate[Data]) Set(tag map[language.Tag]Data) error {
 
-	err := this.containerMap.SetT(tag)
+	err := this.containerMap.Set(tag)
 	this.RefreshMatcher()
 	return err
 }
 
-func (this *MapLanguageTemplate[Data]) DeleteItemT(tag language.Tag) error {
+func (this *MapLanguageTemplate[Data]) DeleteItem(tag language.Tag) error {
 
-	err := this.containerMap.DeleteItemT(tag)
+	err := this.containerMap.DeleteItem(tag)
 	this.RefreshMatcher()
 	return err
 }
 
 func (this *MapLanguageTemplate[Data]) RefreshMatcher() {
 
-	keys := lo.Keys(this.containerMap.GetT())
+	keys := lo.Keys(this.containerMap.Get())
 	this.matcher = language.NewMatcher(keys, this.matcherOptions...)
 }
