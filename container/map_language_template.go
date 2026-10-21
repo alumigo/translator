@@ -56,10 +56,10 @@ func NewMapLanguageFromTemplateKey[KeyParameter any](
 	defaultLanguage language.Tag,
 	includeParent bool,
 	options []language.MatchOption,
-) (*MapLanguageTemplate[conversion.Parameter[KeyParameter]], error) {
+) (*MapLanguageTemplate[conversion.Conversion[KeyParameter, any]], error) {
 
-	var defaults conversion.Parameter[KeyParameter]
-	maps := make(map[language.Tag]conversion.Parameter[KeyParameter])
+	var defaults conversion.Conversion[KeyParameter, any]
+	maps := make(map[language.Tag]conversion.Conversion[KeyParameter, any])
 
 	for _, v := range template2.Split(tmpl, includeParent) {
 
@@ -71,10 +71,10 @@ func NewMapLanguageFromTemplateKey[KeyParameter any](
 		}
 
 		result := conversion2.NewTemplate[KeyParameter](v)
-		maps[tag] = result
+		maps[tag] = conversion.NewWrapAnyResult[KeyParameter, string](result)
 
 		if defaultLanguage != language.Und && tag == defaultLanguage {
-			defaults = result
+			defaults = conversion.NewWrapAnyResult[KeyParameter, string](result)
 		}
 	}
 

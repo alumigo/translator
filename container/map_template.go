@@ -10,9 +10,9 @@ import (
 func NewMapTemplates[KeyParameter any](
 	tmpl template2.Template,
 	includeParent bool,
-) *container.Map[string, conversion.Parameter[KeyParameter]] {
+) *container.Map[string, conversion.Conversion[KeyParameter, string]] {
 
-	maps := make(map[string]conversion.Parameter[KeyParameter])
+	maps := make(map[string]conversion.Conversion[KeyParameter, string])
 
 	for _, v := range template2.Split(tmpl, includeParent) {
 

@@ -68,9 +68,9 @@ func TestTemplate(t *testing.T) {
 				Name string
 			}](tmpl)
 
-			assert.Equal(t, tc.expectOk, converter.CanConvert(tc.value))
+			assert.Equal(t, tc.expectOk, converter.FromCompatibleAny(tc.value))
 
-			result, ok, err := converter.ConvertT(tc.value)
+			result, ok, err := converter.ConvertTo(tc.value)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err)

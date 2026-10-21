@@ -4,7 +4,6 @@ import (
 	"reflect"
 
 	"github.com/alumigo/container"
-	"github.com/alumigo/errors"
 	"github.com/alumigo/template"
 	tpl "github.com/alumigo/translator/template"
 )
@@ -56,7 +55,7 @@ func NewTypeEnGo() (result *Type, _ error) {
 	return result, err
 }
 
-func (this *Type) ConvertParamT(value any) (string, error) {
+func (this *Type) Convert(value any) (string, bool, error) {
 
 	rt, ok := value.(reflect.Type)
 	if !ok {
@@ -69,18 +68,18 @@ func (this *Type) ConvertParamT(value any) (string, error) {
 	}
 
 	t, ok2, err := this.Translatable.GetItemT(key)
-	if err != nil {
-		return "", err
+	if !ok2 || err != nil {
+		return "", ok2, err
 	}
-	if !ok2 {
-		return "", errors.NewKey(key, errors.NewNotFound())
-	}
+	//if !ok2 {
+	//	return "", errors.NewKey(key, errors.NewNotFound())
+	//}
 
-	return t.ConvertParamT(rt)
+	return t.Convert(rt)
 
 }
 
-func (this *Type) ConvertParam(value any) (string, error) {
-
-	return this.ConvertParamT(value)
-}
+//func (this *Type) ConvertParam(value any) (string, error) {
+//
+//	return this.ConvertParamT(value)
+//}

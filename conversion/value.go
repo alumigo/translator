@@ -3,7 +3,6 @@ package conversion
 import (
 	"reflect"
 
-	"github.com/alumigo/errors"
 	template2 "github.com/alumigo/template"
 
 	"github.com/alumigo/container"
@@ -40,7 +39,7 @@ func NewValueEn() (result *Value, _ error) {
 		return nil, err
 	}
 
-	tmpl, err := tpl.NewValueEnDefault(nil, types.ConvertParam)
+	tmpl, err := tpl.NewValueEnDefault(nil, template2.CallbackFromConversion(types.Convert))
 	if err != nil {
 		return nil, err
 	}
@@ -50,7 +49,7 @@ func NewValueEn() (result *Value, _ error) {
 	return result, err
 }
 
-func (this *Value) ConvertParamT(value any) (string, error) {
+func (this *Value) Convert(value any) (string, bool, error) {
 
 	rt, ok := value.(reflect.Type)
 	if !ok {
@@ -63,18 +62,15 @@ func (this *Value) ConvertParamT(value any) (string, error) {
 	}
 
 	t, ok2, err := this.Translatable.GetItemT(key)
-	if !ok2 {
-		return "", errors.NewKey(key, errors.NewNotFound())
-	}
-	if err != nil {
-		return "", err
+	if !ok2 || err != nil {
+		return "", ok2, err
 	}
 
-	return t.ConvertParamT(value)
+	return t.Convert(value)
 
 }
 
-func (this *Value) ConvertParam(value any) (string, error) {
-
-	return this.ConvertParamT(value)
-}
+//func (this *Value) ConvertParam(value any) (string, error) {
+//
+//	return this.ConvertParamT(value)
+//}

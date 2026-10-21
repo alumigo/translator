@@ -2,18 +2,19 @@ package translator
 
 import "golang.org/x/text/language"
 
-func TranslateForFrom[From any](
+func TranslateForFrom[From any, To any](
 	translator interface {
-		TranslateFrom(From, language.Tag) (any, bool, error)
+		TranslateFromTo(From, language.Tag) (To, bool, error)
 	},
 	err any,
 	lang language.Tag,
-) (any, bool, error) {
+) (To, bool, error) {
 
 	asserted, ok := err.(From)
 	if ok {
-		return translator.TranslateFrom(asserted, lang)
+		return translator.TranslateFromTo(asserted, lang)
 	}
 
-	return nil, false, nil
+	var to To
+	return to, false, nil
 }
