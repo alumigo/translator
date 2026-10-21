@@ -9,5 +9,6 @@ type TranslatorAny interface {
 }
 
 type Translator[From any, To any] interface {
+	TranslatorAny
 	Translate(From, language.Tag) (To, bool, error)
 }
