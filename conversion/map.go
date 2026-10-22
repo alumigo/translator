@@ -22,7 +22,7 @@ func NewMap[Arg any](
 	}
 
 	result.Map.ComposeSetItemToTyped.MapSet = result
-	result.Map.ComposeGetItemFromTyped.MapGetT = result
+	result.Map.ComposeGetItemFromTyped.MapGet = result
 	result.Map.ComposeDeleteItemFromTyped.MapDelete = result
 	result.Map.ComposeSetToTyped.Set = result
 	result.Map.ComposeGetFromTyped.Get = result

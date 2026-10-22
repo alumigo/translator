@@ -26,7 +26,6 @@ replace (
 require (
 	github.com/alumigo/container v0.0.0-00010101000000-000000000000
 	github.com/alumigo/conversion v0.0.0-00010101000000-000000000000
-	github.com/alumigo/errors v0.0.0-00010101000000-000000000000
 	github.com/alumigo/function v0.0.0-00010101000000-000000000000
 	github.com/alumigo/template v0.0.0-00010101000000-000000000000
 	github.com/gookit/goutil v0.8.1
@@ -36,6 +35,7 @@ require (
 )
 
 require (
+	github.com/alumigo/errors v0.0.0-00010101000000-000000000000 // indirect
 	github.com/alumigo/number v0.0.0-00010101000000-000000000000 // indirect
 	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect

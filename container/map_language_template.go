@@ -17,6 +17,7 @@ type MapLanguageTemplate[Value any] struct {
 	matcher        language.Matcher
 	defaultValue   *container.StdValue[Value]
 	container.ComposeGetItemFromTyped[language.Tag, Value]
+	container.ComposeIterateKeyValueFromTyped[language.Tag, Value]
 	container.ComposeSetToTyped[map[language.Tag]Value]
 }
 
@@ -31,7 +32,8 @@ func NewMapLanguage[Value any](
 		containerMap:   container.NewMap[language.Tag, Value](languages),
 	}
 	result.ComposeSetToTyped.Set = result
-	result.ComposeGetItemFromTyped.MapGetT = result
+	result.ComposeGetItemFromTyped.MapGet = result
+	result.ComposeIterateKeyValueFromTyped.IterateKeyValue = result
 
 	result.SetMatcherOptions(options)
 
