@@ -71,15 +71,7 @@ func (this *Type) Convert(value any) (string, bool, error) {
 	if !ok2 || err != nil {
 		return "", ok2, err
 	}
-	//if !ok2 {
-	//	return "", errors.NewKey(key, errors.NewNotFound())
-	//}
 
 	return t.Convert(rt)
 
 }
-
-//func (this *Type) ConvertParam(value any) (string, error) {
-//
-//	return this.ConvertParamT(value)
-//}
