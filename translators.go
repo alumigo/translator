@@ -6,18 +6,6 @@ import (
 
 type TranslatorsAny []TranslatorAny
 
-//func (this TranslatorsAny) Languages() []language.Tag {
-//
-//	var langs []language.Tag
-//
-//	for _, h := range this {
-//
-//		langs = append(langs, h.Languages()...)
-//	}
-//
-//	return langs
-//}
-
 func (this TranslatorsAny) TranslateAny(value any, lang []language.Tag) (any, bool, error) {
 
 	for _, h := range this {

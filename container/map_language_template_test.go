@@ -10,8 +10,6 @@ import (
 
 func TestMapCompatibility(t *testing.T) {
 
-	//var _ container.MapContainer[[]language.Tag, any] = &MapLanguageTemplate[any]{}
-
 	var _ conversion.Conversion[[]language.Tag, any] = &MapLanguageTemplate[any]{}
 
 }
