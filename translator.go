@@ -5,10 +5,15 @@ import (
 )
 
 type TranslatorAny interface {
-	TranslateAny(any, language.Tag) (any, bool, error)
+	//Languages
+	TranslateAny(any, []language.Tag) (any, bool, error)
 }
 
 type Translator[From any, To any] interface {
 	TranslatorAny
-	Translate(From, language.Tag) (To, bool, error)
+	Translate(From, []language.Tag) (To, bool, error)
 }
+
+//type Languages interface {
+//	Languages() []language.Tag
+//}
